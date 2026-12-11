@@ -1,0 +1,24 @@
+[package]
+name = "local-dev"
+version = "0.1.0"
+edition = "2024"
+description = "本机编程语言环境管理：探测 uv / nvm / rustup / go / bun，安装、切换、回退到指定版本，并查看版本号与发布日期"
+publish = false
+
+[dependencies]
+cpui = "0.2.0"
+# 仅用于离屏渲染截图（cpui 内部已依赖它，不会带来额外编译量）。
+cpui-render = "0.2.0"
+serde_json = "1"
+# 读取 cargo / uv / bun 的配置文件，显示当前源。
+toml = "0.8"
+ureq = { version = "2.12", features = ["proxy-from-env"] }
+# Bun 没有"安装指定版本"的命令，改为从 npm 镜像取对应版本的 bun.exe 替换。
+flate2 = "1"
+tar = "0.4"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 1
